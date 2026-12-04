@@ -1,0 +1,128 @@
+<div class="todo-container">
+
+  <h1>My To-Do List</h1>
+
+
+  <div class="task-summary">
+
+  <p>Total Tasks: {{ totalTasks }}</p>
+
+  <p>Completed Tasks: {{ completedTasks }}</p>
+
+  <p>Pending Tasks: {{ totalTasks - completedTasks }}</p>
+
+</div>
+
+<div class="progress-section">
+
+  <h3>Task Progress</h3>
+
+  <div
+    class="donut-chart"
+    [style.background]="
+      'conic-gradient(#22c55e 0% ' + progress +
+      '%, #ef4444 ' + progress + '% 100%)'
+    ">
+
+    <div class="donut-center">
+      {{ progress }}%
+    </div>
+
+  </div>
+
+  <div class="chart-legend">
+    <span class="green-dot"></span>
+    Completed
+
+    <span class="red-dot"></span>
+    Pending
+  </div>
+
+</div>
+
+  <!-- Add Task -->
+  <div class="add-task">
+
+    <input
+      type="text"
+      placeholder="Enter a new task"
+      [(ngModel)]="newTaskTitle"
+    >
+
+    <button (click)="addTask()">
+      Add Task
+    </button>
+
+  </div>
+
+  <!-- Task Filters -->
+<div class="filters">
+
+  <button (click)="filter = 'all'">
+    All
+  </button>
+
+  <button (click)="filter = 'pending'">
+    Pending
+  </button>
+
+  <button (click)="filter = 'completed'">
+    Completed
+  </button>
+
+</div>
+
+  <!-- Display Tasks -->
+  <div class="task-list">
+
+    @for (task of filteredTasks; track task.id) {
+
+      <div class="task-item">
+
+        <div class="task-details">
+
+          <input
+            type="checkbox"
+            [checked]="task.completed"
+            (change)="toggleTask(task)"
+          >
+
+          <span [class.completed]="task.completed">
+            {{ task.title }}
+          </span>
+
+        </div>
+        <div class="task-progress">
+
+            <label>Progress: {{ task.progress }}%</label>
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                step="25"
+                [(ngModel)]="task.progress"
+                (input)="updateTaskProgress(task)"
+            >
+
+            </div>
+
+        <span>
+          {{ task.completed ? 'Completed' : 'Pending' }}
+        </span>
+
+        <button (click)="deleteTask(task.id)">
+          Delete
+        </button>
+
+      </div>
+
+    } @empty {
+
+      <p>No tasks available.</p>
+
+    }
+
+  </div>
+
+</div>
